@@ -1,5 +1,3 @@
-# Enhanced GitHub Profile README for Aiyush Kumar
-
 <div align="center">
   
 <!-- Animated Typing Header -->
