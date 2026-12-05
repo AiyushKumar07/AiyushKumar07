@@ -81,7 +81,7 @@ I build LLM features end to end: prompts, retrieval and model selection at the t
 
 ---
 
-## 🏗️ System Design Snapshots
+## 📐 System Design Snapshots
 
 > Diagrams of systems I've built, simplified. Click to expand; GitHub renders them live.
 
@@ -145,8 +145,8 @@ flowchart LR
 
 <div align="center">
 
-<a href="https://github.com/AiyushKumar07/secure-capsule"><img src="https://github-readme-stats-sigma-five.vercel.app/api/pin/?username=AiyushKumar07&repo=secure-capsule&theme=tokyonight&hide_border=true" alt="secure-capsule"/></a>
-<a href="https://github.com/AiyushKumar07/ai-pr-extension"><img src="https://github-readme-stats-sigma-five.vercel.app/api/pin/?username=AiyushKumar07&repo=ai-pr-extension&theme=tokyonight&hide_border=true" alt="PR-Scribe-AI"/></a>
+<a href="https://github.com/AiyushKumar07/secure-capsule"><img src="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/pin-secure-capsule.svg" alt="secure-capsule"/></a>
+<a href="https://github.com/AiyushKumar07/ai-pr-extension"><img src="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/pin-ai-pr-extension.svg" alt="PR-Scribe-AI"/></a>
 
 </div>
 
@@ -230,20 +230,14 @@ flowchart LR
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats-sigma-five.vercel.app/api?username=AiyushKumar07&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true&rank_icon=github" alt="GitHub stats"/>
-<img height="170" src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=AiyushKumar07&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top languages"/>
+<img height="170" src="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/stats.svg" alt="GitHub stats"/>
+<img height="170" src="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/top-langs.svg" alt="Top languages"/>
 
 <a href="https://git.io/streak-stats"><img src="https://streak-stats.demolab.com?user=AiyushKumar07&theme=tokyonight&hide_border=true&ring=00D4FF&fire=FF6B35&currStreakLabel=00D4FF" alt="GitHub streak"/></a>
 
-<details>
-<summary><b>📈 Show my contribution activity graph</b></summary>
-<br/>
-<a href="https://github.com/ashutosh00710/github-readme-activity-graph"><img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=AiyushKumar07&theme=tokyo-night&hide_border=true&area=true" alt="Activity graph"/></a>
-</details>
-
 <br/>
 
-<!-- Snake: generated daily by .github/workflows/snake.yml -->
+<!-- Stats cards, pins and snake: generated daily by .github/workflows/snake.yml into the `output` branch -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/github-snake-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/github-snake.svg"/>

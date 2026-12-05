@@ -1,5 +1,8 @@
-# Place at: .github/workflows/snake.yml in the AiyushKumar07/AiyushKumar07 repo
-name: Generate contribution snake
+# Generates every self-hosted image the profile README embeds (snake, stats
+# cards, pinned repos) and publishes them to the `output` branch.
+# Optional: add a STATS_TOKEN secret (PAT with `repo` + `read:user`) so the
+# stats card counts private contributions; otherwise GITHUB_TOKEN is used.
+name: Generate profile assets
 
 on:
   schedule:
@@ -14,7 +17,7 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Generate snake SVGs
         uses: Platane/snk@v3
@@ -23,6 +26,38 @@ jobs:
           outputs: |
             dist/github-snake.svg
             dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true&rank_icon=github
+          path: dist/stats.svg
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&theme=tokyonight&hide_border=true&langs_count=8
+          path: dist/top-langs.svg
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Generate pin card (secure-capsule)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=secure-capsule&theme=tokyonight&hide_border=true
+          path: dist/pin-secure-capsule.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate pin card (ai-pr-extension)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=ai-pr-extension&theme=tokyonight&hide_border=true
+          path: dist/pin-ai-pr-extension.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@v4
