@@ -145,8 +145,9 @@ flowchart LR
 
 <div align="center">
 
-<a href="https://github.com/AiyushKumar07/secure-capsule"><img src="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/pin-secure-capsule.svg" alt="secure-capsule"/></a>
-<a href="https://github.com/AiyushKumar07/ai-pr-extension"><img src="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/pin-ai-pr-extension.svg" alt="PR-Scribe-AI"/></a>
+<a href="https://github.com/AiyushKumar07/ai-pr-extension"><img width="32%" src="./assets/pin-ai-pr-extension.svg" alt="PR-Scribe-AI"/></a>
+<a href="https://github.com/AiyushKumar07/secure-capsule"><img width="32%" src="./assets/pin-secure-capsule.svg" alt="secure-capsule"/></a>
+<a href="https://github.com/AiyushKumar07/secure-auth-helper"><img width="32%" src="./assets/pin-secure-auth-helper.svg" alt="secure-auth-helper"/></a>
 
 </div>
 
@@ -154,7 +155,7 @@ flowchart LR
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 🤖 **PR-Scribe-AI**       | Chrome extension that writes PR titles and descriptions from code diffs using OpenAI and Gemini. **Local-only by design:** diffs and API keys never leave the browser. **5.0★** on the Chrome Web Store. | [Store](https://chromewebstore.google.com/detail/github-pr-scribe-ai/ajnplipmiafledgelgdajdfepjamafml) · [Code](https://github.com/AiyushKumar07/ai-pr-extension) |
 | 🔐 **secure-capsule**     | **AES-256-GCM** and **RSA-2048+** encryption with field-level encryption and Express middleware that protects API responses.                                                                             | [npm](https://www.npmjs.com/~aiyush007) · [Code](https://github.com/AiyushKumar07/secure-capsule)                                                                 |
-| 🛡️ **secure-auth-helper** | Lightweight auth utility: entropy-based password validation, secure random password generation and pattern analysis.                                                                                     | [npm](https://www.npmjs.com/~aiyush007)                                                                                                                           |
+| 🛡️ **secure-auth-helper** | Lightweight auth utility: entropy-based password validation, secure random password generation and pattern analysis.                                                                                     | [npm](https://www.npmjs.com/~aiyush007) · [Code](https://github.com/AiyushKumar07/secure-auth-helper)                                                             |
 
 ---
 
@@ -230,14 +231,14 @@ flowchart LR
 
 <div align="center">
 
-<img height="170" src="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/stats.svg" alt="GitHub stats"/>
-<img height="170" src="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/top-langs.svg" alt="Top languages"/>
+<img height="170" src="./assets/stats.svg" alt="GitHub stats"/>
+<img height="170" src="./assets/top-langs.svg" alt="Top languages"/>
 
 <a href="https://git.io/streak-stats"><img src="https://streak-stats.demolab.com?user=AiyushKumar07&theme=tokyonight&hide_border=true&ring=00D4FF&fire=FF6B35&currStreakLabel=00D4FF" alt="GitHub streak"/></a>
 
 <br/>
 
-<!-- Stats cards, pins and snake: generated daily by .github/workflows/snake.yml into the `output` branch -->
+<!-- Snake: generated daily by .github/workflows/snake.yml into the `output` branch. Cards in ./assets are refreshed by the same workflow. -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/github-snake-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AiyushKumar07/AiyushKumar07/output/github-snake.svg"/>

@@ -1,5 +1,6 @@
-# Generates every self-hosted image the profile README embeds (snake, stats
-# cards, pinned repos) and publishes them to the `output` branch.
+# Keeps the profile README's self-hosted images fresh:
+#   - stats, top-languages and pinned-repo cards -> committed to ./assets on main
+#   - contribution snake                          -> published to the `output` branch
 # Optional: add a STATS_TOKEN secret (PAT with `repo` + `read:user`) so the
 # stats card counts private contributions; otherwise GITHUB_TOKEN is used.
 name: Generate profile assets
@@ -10,15 +11,22 @@ on:
   workflow_dispatch:       # lets you run it manually from the Actions tab
   push:
     branches: [main]
+    paths-ignore: ["assets/**"]
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
       - name: Generate snake SVGs
         uses: Platane/snk@v3
         with:
@@ -27,42 +35,71 @@ jobs:
             dist/github-snake.svg
             dist/github-snake-dark.svg?palette=github-dark
 
-      - name: Generate stats card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true&rank_icon=github
-          path: dist/stats.svg
-          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
-
-      - name: Generate top languages card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&theme=tokyonight&hide_border=true&langs_count=8
-          path: dist/top-langs.svg
-          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
-
-      - name: Generate pin card (secure-capsule)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: pin
-          options: username=${{ github.repository_owner }}&repo=secure-capsule&theme=tokyonight&hide_border=true
-          path: dist/pin-secure-capsule.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate pin card (ai-pr-extension)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: pin
-          options: username=${{ github.repository_owner }}&repo=ai-pr-extension&theme=tokyonight&hide_border=true
-          path: dist/pin-ai-pr-extension.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Push SVGs to the output branch
+      - name: Push snake to the output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # fail_on_error keeps the last good card in ./assets if the API hiccups,
+      # instead of overwriting it with a "Something went wrong" card.
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true&rank_icon=github
+          path: assets/stats.svg
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card
+        if: ${{ !cancelled() }}
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&theme=tokyonight&hide_border=true&langs_count=8
+          path: assets/top-langs.svg
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate pin card (ai-pr-extension)
+        if: ${{ !cancelled() }}
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=ai-pr-extension&theme=tokyonight&hide_border=true
+          path: assets/pin-ai-pr-extension.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate pin card (secure-capsule)
+        if: ${{ !cancelled() }}
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=secure-capsule&theme=tokyonight&hide_border=true
+          path: assets/pin-secure-capsule.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate pin card (secure-auth-helper)
+        if: ${{ !cancelled() }}
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=secure-auth-helper&theme=tokyonight&hide_border=true
+          path: assets/pin-secure-auth-helper.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Commit refreshed cards
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: refresh README cards [skip ci]"
+          git push
